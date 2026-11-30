@@ -17,6 +17,11 @@ export default defineNuxtConfig({
     fallbackToApi: false,
   },
 
+  // set NUXT_PUBLIC_SHOW_DEMO=true at build time to show the demo account buttons on the login page
+  runtimeConfig: {
+    public: { showDemo: false },
+  },
+
   routeRules: {
     '/api/**': { proxy: `${process.env.API_BASE_URL ?? 'http://localhost:4000'}/api/**` },
   },

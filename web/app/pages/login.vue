@@ -15,8 +15,9 @@ const loading = ref(false)
 const auth = useAuthStore()
 const toast = useToast()
 
-// quick-fill for the seeded demo accounts; only compiled into dev builds
-const demoAccounts = import.meta.dev
+// quick-fill for the seeded demo accounts; shown in dev, or in a build made with NUXT_PUBLIC_SHOW_DEMO=true
+const showDemo = import.meta.dev || useRuntimeConfig().public.showDemo
+const demoAccounts = showDemo
   ? [
       { label: 'Admin', icon: 'i-lucide-shield-check', email: 'admin@brightloop.local', password: 'Admin@1234' },
       { label: 'Staff', icon: 'i-lucide-briefcase', email: 'staff@brightloop.local', password: 'Staff@1234' },
