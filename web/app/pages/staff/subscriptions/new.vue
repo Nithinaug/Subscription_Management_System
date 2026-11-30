@@ -24,7 +24,7 @@ async function create(payload: SubscriptionPayload) {
 </script>
 
 <template>
-  <AppPage title="New subscription">
+  <AppPage title="New subscription" :back="{ label: 'Subscriptions', to: '/staff/subscriptions' }">
     <SubscriptionForm v-if="options" :options="options" submit-label="Create draft" :loading="saving" @submit="create" />
   </AppPage>
 </template>

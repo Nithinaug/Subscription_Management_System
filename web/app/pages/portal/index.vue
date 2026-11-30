@@ -48,12 +48,6 @@ const outstanding = computed(() => invoices.value.reduce((sum, i) => sum + Numbe
 const overdueCount = computed(() => invoices.value.filter((i) => i.overdue).length)
 
 const periodLabel: Record<string, string> = { DAILY: 'day', WEEKLY: 'week', MONTHLY: 'month', YEARLY: 'year' }
-const periodIcon: Record<string, string> = {
-  DAILY: 'i-lucide-sun',
-  WEEKLY: 'i-lucide-calendar-days',
-  MONTHLY: 'i-lucide-calendar-sync',
-  YEARLY: 'i-lucide-calendar-range',
-}
 
 const DAY = 86_400_000
 const daysUntil = (value: string) => Math.ceil((new Date(value).getTime() - Date.now()) / DAY)
@@ -80,39 +74,41 @@ function nextLine(sub: Subscription) {
 </script>
 
 <template>
-  <AppPage title="My subscriptions">
-    <div>
-      <h2 class="text-2xl font-semibold tracking-tight text-highlighted">{{ greeting }}, {{ firstName }}</h2>
-      <p class="mt-1 text-sm text-muted">Here is where your subscriptions and invoices stand today.</p>
-    </div>
+  <AppPage title="My subscriptions" :description="`${greeting}, ${firstName}. Here is where your subscriptions and invoices stand today.`">
+    <UAlert
+      v-if="overdueCount"
+      color="error"
+      variant="subtle"
+      icon="i-lucide-clock-alert"
+      :title="`${overdueCount} overdue invoice${overdueCount === 1 ? '' : 's'}`"
+      description="Pay them to keep your subscriptions running without interruption."
+      :actions="[{ label: 'Review and pay', to: '/portal/invoices?filter=OVERDUE', color: 'error', variant: 'solid' }]"
+    />
 
-    <div class="grid gap-4 sm:grid-cols-3">
+    <StatGrid>
       <StatTile
         label="Active subscriptions"
-        icon="i-lucide-repeat"
         :loading="loading"
         :value="String(active.length)"
         :hint="`${subscriptions.length} in total`"
       />
       <StatTile
         label="Next invoice"
-        icon="i-lucide-calendar-clock"
         :loading="loading"
         :value="nextInvoice ? formatDate(nextInvoice.nextInvoiceDate) : '—'"
         :hint="nextInvoice ? `${nextInvoice.plan.name} · ${nextInvoice.number}` : 'Nothing scheduled'"
       />
       <StatTile
         label="Outstanding balance"
-        :icon="overdueCount ? 'i-lucide-clock-alert' : 'i-lucide-wallet'"
         :tone="overdueCount ? 'error' : outstanding ? 'warning' : 'success'"
         :loading="loading"
         :value="formatMoney(outstanding)"
         :hint="overdueCount ? `${overdueCount} overdue invoice${overdueCount === 1 ? '' : 's'}` : outstanding ? 'Not yet due' : 'You are all paid up'"
       />
-    </div>
+    </StatGrid>
 
     <div v-if="loading" class="grid gap-4 md:grid-cols-2">
-      <USkeleton v-for="i in 2" :key="i" class="h-52 rounded-xl" />
+      <USkeleton v-for="i in 2" :key="i" class="h-52 rounded-outer" />
     </div>
 
     <UEmpty
@@ -122,42 +118,33 @@ function nextLine(sub: Subscription) {
       description="Once Brightloop sends you a quotation or starts a subscription, it will show up here."
     />
 
-    <div v-else class="grid gap-4 md:grid-cols-2">
+    <div v-else class="grid gap-px border border-border-subtle bg-border-subtle md:grid-cols-2 md:[&>*:last-child:nth-child(odd)]:col-span-2">
       <NuxtLink
         v-for="sub in subscriptions"
         :key="sub.id"
         :to="`/portal/subscriptions/${sub.id}`"
-        class="group rounded-xl focus-visible:outline-2 focus-visible:outline-primary"
+        class="group relative isolate block bg-surface p-6 outline-offset-[-2px] transition-transform before:absolute before:inset-0 before:-z-10 before:bg-subtle before:opacity-0 before:transition-opacity hover:before:opacity-100 active:scale-[0.99] focus-visible:outline-2 focus-visible:outline-primary"
       >
-        <UCard class="h-full transition group-hover:shadow-(--shadow-lift) group-hover:ring-primary/40">
-          <div class="flex items-start gap-3">
-            <span class="grid size-10 shrink-0 place-items-center rounded-xl bg-primary/10 text-primary">
-              <UIcon :name="periodIcon[sub.plan.billingPeriod] ?? 'i-lucide-repeat'" class="size-5" />
-            </span>
-            <div class="min-w-0 flex-1">
-              <p class="truncate font-semibold text-highlighted">{{ sub.plan.name }}</p>
-              <p class="truncate font-mono text-xs text-muted">{{ sub.number }}</p>
-            </div>
-            <StatusBadge :status="sub.status" />
-          </div>
+        <div class="flex items-center justify-between gap-3">
+          <p class="truncate font-mono text-[11px] uppercase tracking-widest text-ink-muted">{{ sub.number }}</p>
+          <StatusBadge :status="sub.status" />
+        </div>
+        <p class="mt-4 truncate font-display text-xl font-semibold tracking-tight text-ink-primary">{{ sub.plan.name }}</p>
 
-          <p class="mt-5 text-3xl font-semibold tracking-tight text-highlighted tabular-nums">
-            {{ formatMoney(sub.recurringTotal) }}
-            <span class="text-sm font-normal text-muted">/ {{ periodLabel[sub.plan.billingPeriod] }} + tax</span>
-          </p>
+        <p class="mt-5 font-display text-4xl font-semibold tabular-nums tracking-tight text-ink-primary">
+          {{ formatMoney(sub.recurringTotal) }}
+          <span class="font-ui text-sm font-normal text-ink-muted">/ {{ periodLabel[sub.plan.billingPeriod] }} + tax</span>
+        </p>
 
-          <div class="mt-5">
-            <div v-if="cycleProgress(sub) !== null" class="h-1.5 overflow-hidden rounded-full bg-accented" role="progressbar" :aria-valuenow="cycleProgress(sub)!" aria-valuemin="0" aria-valuemax="100" aria-label="Progress through the billing cycle">
-              <div class="h-full rounded-full bg-primary transition-all" :style="{ width: `${cycleProgress(sub)}%` }" />
-            </div>
-            <div class="mt-2 flex items-center justify-between text-xs text-muted">
-              <span>{{ nextLine(sub) }}</span>
-              <span class="inline-flex items-center gap-1 font-medium text-primary opacity-0 transition-opacity group-hover:opacity-100">
-                View <UIcon name="i-lucide-arrow-right" class="size-3.5" />
-              </span>
-            </div>
+        <div class="mt-6">
+          <div v-if="cycleProgress(sub) !== null" class="h-1 overflow-hidden bg-accented" role="progressbar" :aria-valuenow="cycleProgress(sub)!" aria-valuemin="0" aria-valuemax="100" aria-label="Progress through the billing cycle">
+            <div class="h-full origin-left bg-primary transition-transform duration-(--duration-theme)" :style="{ transform: `scaleX(${cycleProgress(sub)! / 100})` }" />
           </div>
-        </UCard>
+          <div class="mt-3 flex items-center justify-between text-xs text-ink-muted">
+            <span>{{ nextLine(sub) }}</span>
+            <UIcon name="i-lucide-arrow-right" class="size-4 -translate-x-2 text-primary opacity-0 transition-[transform,opacity] duration-200 group-hover:translate-x-0 group-hover:opacity-100" />
+          </div>
+        </div>
       </NuxtLink>
     </div>
   </AppPage>

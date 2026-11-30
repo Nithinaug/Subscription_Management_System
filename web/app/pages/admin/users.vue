@@ -167,7 +167,7 @@ async function onSubmit(event: FormSubmitEvent<Schema>) {
       <template #footer>
         <div class="flex justify-end gap-2 w-full">
           <UButton color="neutral" variant="ghost" @click="open = false">Cancel</UButton>
-          <UButton type="submit" form="add-user" :loading="saving">Add user</UButton>
+          <DynamicButton type="submit" form="add-user" :loading="saving" label="Add user" loading-label="Adding..." />
         </div>
       </template>
     </UModal>

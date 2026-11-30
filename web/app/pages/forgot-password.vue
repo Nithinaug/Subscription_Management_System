@@ -30,10 +30,8 @@ async function onSubmit(event: FormSubmitEvent<Schema>) {
     :title="sent ? 'Check your inbox' : 'Forgot your password?'"
     :subtitle="sent ? undefined : 'Enter your email and we will send you a link to set a new one.'"
   >
-    <div v-if="sent" class="rounded-xl border border-default bg-elevated/40 p-5 text-center">
-      <span class="mx-auto grid size-12 place-items-center rounded-full bg-success/10 text-success">
-        <UIcon name="i-lucide-mail-check" class="size-6" />
-      </span>
+    <div v-if="sent" class="rounded-outer border border-default bg-elevated/40 p-5 text-center">
+      <UIcon name="i-lucide-mail-check" class="mx-auto size-7 text-success" />
       <p class="mt-4 text-sm text-default">
         If <strong class="text-highlighted">{{ state.email }}</strong> has an account, a reset link is on its way.
         It expires in 30 minutes.

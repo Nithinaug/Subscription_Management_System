@@ -97,7 +97,7 @@ const openInvoice = (_event: Event, row: { original: SubscriptionInvoice }) => n
 </script>
 
 <template>
-  <AppPage :title="sub?.number ?? 'Subscription'">
+  <AppPage :title="sub?.number ?? 'Subscription'" :back="{ label: 'Subscriptions', to: '/staff/subscriptions' }">
     <template #actions>
       <UButton v-if="canEdit" :to="`/staff/subscriptions/${id}/edit`" icon="i-lucide-pencil" color="neutral" variant="outline">Edit</UButton>
       <UButton

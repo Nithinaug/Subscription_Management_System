@@ -16,7 +16,7 @@ interface Invoice {
 const api = useApi()
 const toast = useToast()
 
-const filter = ref<'ALL' | 'OUTSTANDING' | 'OVERDUE' | 'PAID'>('ALL')
+const filter = useUrlState('filter', 'ALL')
 const filterOptions = [
   { label: 'All', value: 'ALL' },
   { label: 'Outstanding', value: 'OUTSTANDING' },
@@ -49,8 +49,8 @@ const columns: TableColumn<Invoice>[] = [
   { accessorKey: 'number', header: 'Invoice' },
   { accessorKey: 'issueDate', header: 'Issued' },
   { accessorKey: 'dueDate', header: 'Due' },
-  { accessorKey: 'total', header: 'Total' },
-  { id: 'balance', header: 'Balance' },
+  { accessorKey: 'total', header: 'Total', meta: { class: { th: 'text-right', td: 'text-right' } } },
+  { id: 'balance', header: 'Balance', meta: { class: { th: 'text-right', td: 'text-right' } } },
   { accessorKey: 'status', header: 'Status' },
   { id: 'actions', header: '' },
 ]
@@ -102,11 +102,11 @@ async function downloadPdf(invoice: Invoice) {
 
 <template>
   <AppPage title="My invoices">
-    <div class="grid gap-4 sm:grid-cols-3">
-      <StatTile label="Outstanding" icon="i-lucide-hourglass" :tone="outstanding ? 'warning' : 'success'" :loading="status === 'pending'" :value="formatMoney(outstanding)" :hint="outstanding ? 'Across unpaid invoices' : 'You are all paid up'" />
-      <StatTile label="Overdue" :icon="overdue.length ? 'i-lucide-clock-alert' : 'i-lucide-circle-check'" :tone="overdue.length ? 'error' : 'success'" :loading="status === 'pending'" :value="formatMoney(overdueAmount)" :hint="overdue.length ? `${overdue.length} invoice${overdue.length === 1 ? '' : 's'} past due` : 'Nothing overdue'" />
-      <StatTile label="Paid to date" icon="i-lucide-wallet" tone="success" :loading="status === 'pending'" :value="formatMoney(paidTotal)" :hint="`${paidCount} ${paidCount === 1 ? 'invoice' : 'invoices'} settled`" />
-    </div>
+    <StatGrid>
+      <StatTile label="Outstanding" :tone="outstanding ? 'warning' : 'success'" :loading="status === 'pending'" :value="formatMoney(outstanding)" :hint="outstanding ? 'Across unpaid invoices' : 'You are all paid up'" />
+      <StatTile label="Overdue" :tone="overdue.length ? 'error' : 'success'" :loading="status === 'pending'" :value="formatMoney(overdueAmount)" :hint="overdue.length ? `${overdue.length} invoice${overdue.length === 1 ? '' : 's'} past due` : 'Nothing overdue'" />
+      <StatTile label="Paid to date" tone="success" :loading="status === 'pending'" :value="formatMoney(paidTotal)" :hint="`${paidCount} ${paidCount === 1 ? 'invoice' : 'invoices'} settled`" />
+    </StatGrid>
 
     <UTabs v-model="filter" :items="filterOptions" :content="false" size="sm" class="w-fit" />
 

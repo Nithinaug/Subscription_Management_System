@@ -154,16 +154,11 @@ const requestLabel = (r: Request) => (r.type === 'PAUSE' ? 'Pause' : `Change pla
 </script>
 
 <template>
-  <AppPage :title="sub ? sub.plan.name : 'Subscription'">
-    <template #actions>
-      <UButton to="/portal" color="neutral" variant="ghost" icon="i-lucide-arrow-left">Back</UButton>
-    </template>
-
+  <AppPage :title="sub ? sub.plan.name : 'Subscription'" :back="{ label: 'My subscriptions', to: '/portal' }">
     <UAlert v-if="error" color="error" variant="subtle" title="Subscription not found" />
 
     <div v-else-if="sub" class="space-y-6">
       <div class="flex flex-wrap items-center gap-3">
-        <h2 class="text-2xl font-semibold tracking-tight text-highlighted">{{ sub.plan.name }}</h2>
         <StatusBadge :status="sub.status" />
         <span class="font-mono text-sm text-muted">{{ sub.number }}</span>
       </div>
@@ -190,7 +185,7 @@ const requestLabel = (r: Request) => (r.type === 'PAUSE' ? 'Pause' : `Change pla
             <div v-if="i < steps.length - 1" class="absolute left-1/2 top-4 h-0.5 w-full -translate-y-1/2" :class="i < stepIndex ? 'bg-primary' : 'bg-accented'" aria-hidden="true" />
             <span
               class="relative z-10 grid size-8 place-items-center rounded-full text-xs font-semibold ring-4 ring-default"
-              :class="i < stepIndex ? 'bg-primary text-white' : i === stepIndex ? (sub.status === 'PAUSED' ? 'bg-warning text-white' : sub.status === 'CLOSED' ? 'bg-accented text-default' : 'bg-primary text-white') : 'bg-accented text-muted'"
+              :class="i < stepIndex ? 'bg-primary text-accent-ink' : i === stepIndex ? (sub.status === 'PAUSED' ? 'bg-warning text-accent-ink' : sub.status === 'CLOSED' ? 'bg-accented text-default' : 'bg-primary text-accent-ink') : 'bg-accented text-muted'"
               :aria-current="i === stepIndex ? 'step' : undefined"
             >
               <UIcon v-if="i < stepIndex || (i === stepIndex && sub.status === 'CLOSED')" name="i-lucide-check" class="size-4" />
@@ -240,7 +235,7 @@ const requestLabel = (r: Request) => (r.type === 'PAUSE' ? 'Pause' : `Change pla
         <ul v-if="sub.requests.length" class="-my-1 divide-y divide-default">
           <li v-for="r in sub.requests" :key="r.id" class="flex items-center justify-between gap-3 py-3 text-sm">
             <div class="flex min-w-0 items-center gap-3">
-              <span class="grid size-8 shrink-0 place-items-center rounded-lg bg-elevated text-muted">
+              <span class="grid size-8 shrink-0 place-items-center rounded-outer bg-elevated text-muted">
                 <UIcon :name="r.type === 'PAUSE' ? 'i-lucide-pause' : 'i-lucide-circle-arrow-up'" class="size-4" />
               </span>
               <div class="min-w-0">

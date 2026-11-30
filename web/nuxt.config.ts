@@ -5,6 +5,9 @@ export default defineNuxtConfig({
   modules: ['@nuxt/ui', '@pinia/nuxt'],
   css: ['~/assets/css/main.css'],
 
+  // swiss is a light, paper-like preset; dark stays available from the account menu
+  colorMode: { preference: 'light', fallback: 'light' },
+
   // keep fonts and icons local so the app works offline
   ui: { fonts: false },
   icon: {

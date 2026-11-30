@@ -1,38 +1,35 @@
 <script setup lang="ts">
 const benefits = [
-  { icon: 'i-lucide-repeat', title: 'Invoices that bill themselves', text: 'Every subscription is invoiced on its due date, once, with nothing skipped.' },
-  { icon: 'i-lucide-percent', title: 'Taxes and discounts, automatically', text: 'Rules set by the admin apply to every line, so totals are right the first time.' },
-  { icon: 'i-lucide-wallet', title: 'Payments matched to invoices', text: 'See what is paid, what is outstanding and what is overdue at a glance.' },
+  { title: 'Invoices that bill themselves', text: 'Every subscription is invoiced on its due date, once, with nothing skipped.' },
+  { title: 'Taxes and discounts, automatically', text: 'Rules set by the admin apply to every line, so totals are right the first time.' },
+  { title: 'Payments matched to invoices', text: 'See what is paid, what is outstanding and what is overdue at a glance.' },
 ]
 </script>
 
 <template>
   <div class="grid min-h-dvh lg:grid-cols-[1.1fr_1fr]">
-    <aside class="brand-gradient relative hidden flex-col justify-between overflow-hidden p-12 text-white lg:flex">
+    <aside class="relative hidden flex-col justify-between overflow-hidden bg-ink-primary p-12 text-accent-ink lg:flex">
       <NuxtLink to="/" aria-label="Brightloop home" class="w-fit"><BrandLogo :size="38" wordmark inverted /></NuxtLink>
 
       <div class="max-w-lg">
-        <h2 class="text-4xl font-semibold leading-tight tracking-tight text-balance">
-          Recurring revenue, on autopilot.
+        <h2 class="font-display font-semibold" style="font-size: clamp(2.5rem, 4vw, 3.75rem); line-height: 0.98; letter-spacing: var(--tracking-display)">
+          <span class="mask-line"><span>Recurring revenue,</span></span>
+          <span class="mask-line"><span style="--delay: 80ms">on autopilot.</span></span>
         </h2>
-        <p class="mt-4 text-lg text-white/75 text-pretty">
-          One place for plans, subscriptions, invoices and payments.
-        </p>
+        <p class="mt-5 max-w-sm text-accent-ink/70 text-pretty">One place for plans, subscriptions, invoices and payments.</p>
 
-        <ul class="mt-10 space-y-5">
-          <li v-for="b in benefits" :key="b.title" class="flex gap-4">
-            <span class="grid size-10 shrink-0 place-items-center rounded-xl bg-white/12 ring-1 ring-white/20 backdrop-blur">
-              <UIcon :name="b.icon" class="size-5" />
-            </span>
+        <ol class="mt-12 divide-y divide-accent-ink/15 border-y border-accent-ink/15">
+          <li v-for="(b, i) in benefits" :key="b.title" class="grid grid-cols-[2.5rem_1fr] gap-2 py-5">
+            <span class="font-mono text-xs text-accent-ink/50">{{ String(i + 1).padStart(2, '0') }}</span>
             <div>
-              <p class="font-medium">{{ b.title }}</p>
-              <p class="mt-0.5 text-sm text-white/70">{{ b.text }}</p>
+              <p class="font-display text-lg font-semibold tracking-tight">{{ b.title }}</p>
+              <p class="mt-1 text-sm text-accent-ink/65">{{ b.text }}</p>
             </div>
           </li>
-        </ul>
+        </ol>
       </div>
 
-      <p class="text-sm text-white/55">Brightloop Software · Subscription billing</p>
+      <p class="font-mono text-[11px] uppercase tracking-widest text-accent-ink/50">Brightloop Software · Subscription billing</p>
     </aside>
 
     <main class="relative flex flex-col items-center justify-center bg-default px-6 py-12">

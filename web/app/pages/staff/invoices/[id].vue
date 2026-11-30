@@ -63,7 +63,7 @@ const paymentColumns = [
 </script>
 
 <template>
-  <AppPage :title="invoice?.number ?? 'Invoice'">
+  <AppPage :title="invoice?.number ?? 'Invoice'" :back="{ label: 'Invoices', to: '/staff/invoices' }">
     <template #actions>
       <UButton v-if="invoice" icon="i-lucide-download" color="neutral" variant="outline" :loading="acting === 'pdf'" :disabled="acting !== null" @click="downloadPdf">PDF</UButton>
       <UButton v-if="invoice?.status === 'DRAFT'" icon="i-lucide-check" :loading="acting === 'confirm'" :disabled="acting !== null" @click="act('confirm', 'Invoice confirmed')">Confirm</UButton>

@@ -113,7 +113,7 @@ async function onSubmit(event: FormSubmitEvent<z.output<typeof schema.value>>) {
           />
         </UFormField>
 
-        <div v-if="invoice" class="rounded-md border border-default p-3 text-sm grid grid-cols-3 gap-2">
+        <div v-if="invoice" class="rounded-outer border border-default p-3 text-sm grid grid-cols-3 gap-2">
           <div class="col-span-3 flex items-center justify-between">
             <span class="font-medium text-highlighted">{{ invoice.number }}</span>
             <UBadge v-if="invoice.state === 'OVERDUE'" color="error" variant="subtle" icon="i-lucide-clock-alert">

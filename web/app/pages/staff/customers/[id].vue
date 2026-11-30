@@ -32,9 +32,8 @@ const openInvoice = (_event: Event, row: { original: CustomerInvoice }) => navig
 </script>
 
 <template>
-  <AppPage :title="customer?.name ?? 'Customer'">
+  <AppPage :title="customer?.name ?? 'Customer'" :back="{ label: 'Customers', to: '/staff/customers' }">
     <template #actions>
-      <UButton to="/staff/customers" color="neutral" variant="ghost" icon="i-lucide-arrow-left">Back</UButton>
       <UButton v-if="customer" color="neutral" variant="outline" icon="i-lucide-pencil" @click="formOpen = true">Edit</UButton>
       <UButton v-if="customer" :to="`/staff/subscriptions/new?customerId=${customer.id}`" icon="i-lucide-plus">
         New subscription

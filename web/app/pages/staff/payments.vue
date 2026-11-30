@@ -212,7 +212,7 @@ async function confirmVoid() {
             <template #actions-cell="{ row }">
               <div class="flex justify-end">
                 <UTooltip v-if="isAdmin" text="Void payment">
-                  <UButton icon="i-lucide-undo-2" size="sm" color="error" variant="ghost" aria-label="Void payment" @click="voidTarget = row.original" />
+                  <UButton icon="i-lucide-undo-2" size="sm" color="neutral" variant="ghost" class="hover:text-error" aria-label="Void payment" @click="voidTarget = row.original" />
                 </UTooltip>
               </div>
             </template>

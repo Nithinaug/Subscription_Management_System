@@ -182,7 +182,7 @@ function submit() {
     </UCard>
 
     <div class="flex gap-2">
-      <UButton type="submit" :loading="loading">{{ submitLabel }}</UButton>
+      <DynamicButton type="submit" :loading="loading" :label="submitLabel" />
       <UButton type="button" color="neutral" variant="outline" @click="$router.back()">Cancel</UButton>
     </div>
   </form>

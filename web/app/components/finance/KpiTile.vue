@@ -4,8 +4,7 @@ defineProps<{
   label: string
   value: string
   hint?: string
-  icon: string
-  tone?: 'default' | 'warning' | 'error'
+  tone?: 'default' | 'success' | 'warning' | 'error'
   loading?: boolean
 }>()
 </script>

@@ -4,7 +4,7 @@ const { messages, loading, error, send, retry, reset, maxLength } = useChat()
 const cart = useCartStore()
 
 const draft = ref('')
-const scroller = ref<HTMLElement>()
+const scroller = ref<{ el?: HTMLElement }>()
 const field = ref<{ textareaRef?: HTMLTextAreaElement }>()
 
 const examples = [
@@ -21,7 +21,10 @@ async function submit(text = draft.value) {
 }
 
 function scrollToEnd() {
-  nextTick(() => scroller.value?.scrollTo({ top: scroller.value.scrollHeight, behavior: 'smooth' }))
+  nextTick(() => {
+    const el = scroller.value?.el
+    el?.scrollTo({ top: el.scrollHeight, behavior: 'smooth' })
+  })
 }
 watch([() => messages.value.length, loading, error], scrollToEnd)
 
@@ -29,7 +32,8 @@ watch(open, (isOpen) => {
   if (!isOpen) return
   nextTick(() => {
     field.value?.textareaRef?.focus()
-    scroller.value?.scrollTo({ top: scroller.value.scrollHeight })
+    const el = scroller.value?.el
+    el?.scrollTo({ top: el.scrollHeight })
   })
 })
 </script>
@@ -40,7 +44,7 @@ watch(open, (isOpen) => {
       v-if="!open"
       size="xl"
       icon="i-lucide-sparkles"
-      class="fixed bottom-4 right-4 z-50 rounded-full shadow-lg"
+      class="fixed bottom-4 right-4 z-50 rounded-full ring ring-border-strong"
       aria-label="Open the shopping assistant"
       @click="show()"
     >
@@ -57,7 +61,7 @@ watch(open, (isOpen) => {
         v-if="open"
         role="dialog"
         aria-label="Shopping assistant"
-        class="fixed inset-x-2 bottom-2 top-16 z-50 flex flex-col overflow-hidden rounded-xl border border-default bg-default shadow-2xl sm:inset-auto sm:bottom-4 sm:right-4 sm:h-[40rem] sm:max-h-[calc(100dvh-2rem)] sm:w-[26rem]"
+        class="fixed inset-x-2 bottom-2 top-16 z-50 flex flex-col overflow-hidden rounded-outer border border-border-strong bg-default sm:inset-auto sm:bottom-4 sm:right-4 sm:h-[40rem] sm:max-h-[calc(100dvh-2rem)] sm:w-[26rem]"
         @keydown.esc="hide()"
       >
         <header class="flex items-center gap-2 border-b border-default px-4 py-3">
@@ -70,9 +74,9 @@ watch(open, (isOpen) => {
           <UButton color="neutral" variant="ghost" size="sm" icon="i-lucide-x" aria-label="Close the assistant" @click="hide()" />
         </header>
 
-        <div ref="scroller" class="flex-1 space-y-4 overflow-y-auto px-4 py-4" aria-live="polite">
+        <ScrollFade ref="scroller" label="Conversation" class="flex-1" content-class="space-y-4 px-4 py-4" fade-from="from-default" live>
           <div v-if="!messages.length" class="space-y-3">
-            <div class="max-w-[90%] rounded-2xl rounded-tl-sm bg-elevated px-3 py-2 text-sm">
+            <div class="max-w-[90%] rounded-outer rounded-tl-outer bg-elevated px-3 py-2 text-sm">
               Hi! Tell me about your business and what you need the software to do, and I'll find options and add-ons for you.
             </div>
             <div class="flex flex-col items-start gap-2">
@@ -83,11 +87,11 @@ watch(open, (isOpen) => {
           </div>
 
           <div v-for="(message, i) in messages" :key="i" :class="message.role === 'user' ? 'flex justify-end' : ''">
-            <div v-if="message.role === 'user'" class="max-w-[85%] whitespace-pre-wrap break-words rounded-2xl rounded-tr-sm bg-primary px-3 py-2 text-sm text-inverted">
+            <div v-if="message.role === 'user'" class="max-w-[85%] whitespace-pre-wrap break-words rounded-outer rounded-tr-outer bg-primary px-3 py-2 text-sm text-inverted">
               {{ message.content }}
             </div>
             <div v-else class="w-full">
-              <div class="max-w-[90%] whitespace-pre-wrap break-words rounded-2xl rounded-tl-sm bg-elevated px-3 py-2 text-sm">
+              <div class="max-w-[90%] whitespace-pre-wrap break-words rounded-outer rounded-tl-outer bg-elevated px-3 py-2 text-sm">
                 {{ message.content }}
               </div>
               <p v-if="message.mode === 'basic'" class="mt-1 flex items-center gap-1 text-xs text-muted">
@@ -99,13 +103,13 @@ watch(open, (isOpen) => {
 
           <div v-if="loading" class="flex items-center gap-2 text-sm text-muted" role="status">
             <span class="flex gap-1" aria-hidden="true">
-              <span v-for="n in 3" :key="n" class="size-1.5 animate-bounce rounded-full bg-muted" :style="{ animationDelay: `${n * 120}ms` }" />
+              <span v-for="n in 3" :key="n" class="size-1.5 animate-bounce motion-reduce:animate-none rounded-full bg-muted" :style="{ animationDelay: `${n * 120}ms` }" />
             </span>
             Looking through the catalog…
           </div>
 
           <UAlert v-if="error" color="error" variant="subtle" icon="i-lucide-triangle-alert" :title="error" :actions="[{ label: 'Try again', color: 'neutral', variant: 'outline', onClick: () => retry() }]" />
-        </div>
+        </ScrollFade>
 
         <form class="border-t border-default p-3" @submit.prevent="submit()">
           <div class="flex items-end gap-2">
