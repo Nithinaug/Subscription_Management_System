@@ -13,10 +13,10 @@ interface AuditEntry {
 }
 
 const api = useApi()
-const page = ref(1)
-const action = ref('all')
-const from = ref('')
-const to = ref('')
+const page = useUrlState('page', 1)
+const action = useUrlState('action', 'all')
+const from = useUrlState('from', '')
+const to = useUrlState('to', '')
 watch([action, from, to], () => (page.value = 1))
 
 const query = computed(() => ({

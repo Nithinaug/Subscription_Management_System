@@ -48,7 +48,7 @@ function openForm(tax: TaxRecord | null) {
         <div class="flex justify-end gap-1">
           <template v-if="row.original.active">
             <UButton icon="i-lucide-pencil" color="neutral" variant="ghost" aria-label="Edit tax" @click="openForm(row.original)" />
-            <UButton icon="i-lucide-archive" color="error" variant="ghost" aria-label="Archive tax" @click="askArchive(row.original)" />
+            <UButton icon="i-lucide-archive" color="neutral" variant="ghost" class="hover:text-error" aria-label="Archive tax" @click="askArchive(row.original)" />
           </template>
           <UButton v-else icon="i-lucide-rotate-ccw" size="sm" variant="soft" @click="restore(row.original)">Restore</UButton>
         </div>

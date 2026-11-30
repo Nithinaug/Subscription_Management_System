@@ -4,10 +4,10 @@ import type { ListResponse, SubscriptionRow } from '~/types/billing'
 const api = useApi()
 const pageSize = 15
 
-const search = ref('')
-const appliedSearch = ref('')
-const status = ref('ALL')
-const page = ref(1)
+const search = useUrlState('q', '')
+const appliedSearch = ref(search.value.trim())
+const status = useUrlState('status', 'ALL')
+const page = useUrlState('page', 1)
 
 let timer: ReturnType<typeof setTimeout>
 watch(search, (value) => {

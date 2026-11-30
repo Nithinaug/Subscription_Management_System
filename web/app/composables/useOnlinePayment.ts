@@ -68,7 +68,7 @@ export function useOnlinePayment() {
         name: 'Brightloop',
         description: `Invoice ${checkout.invoiceNumber}`,
         prefill: checkout.prefill,
-        theme: { color: '#6366f1' },
+        theme: { color: themeColor('--accent-alt') },
         handler: (res: RazorpaySuccess) =>
           confirm(invoiceId, { orderId: res.razorpay_order_id, paymentId: res.razorpay_payment_id, signature: res.razorpay_signature })
             .then(() => resolve(true), reject),

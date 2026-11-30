@@ -9,7 +9,9 @@ const meter = computed(() => (score.value <= 2 ? 'bg-error' : score.value === 3 
 <template>
   <div v-if="password" class="space-y-2" aria-live="polite">
     <div class="flex gap-1" aria-hidden="true">
-      <span v-for="i in 4" :key="i" class="h-1 flex-1 rounded-full transition-colors" :class="i <= score ? meter : 'bg-accented'" />
+      <span v-for="i in 4" :key="i" class="relative h-1 flex-1 overflow-hidden rounded-full bg-accented">
+        <span class="absolute inset-0 transition-opacity" :class="[meter, i <= score ? 'opacity-100' : 'opacity-0']" />
+      </span>
     </div>
     <ul class="grid grid-cols-2 gap-x-3 gap-y-1">
       <li v-for="c in checks" :key="c.label" class="flex items-center gap-1.5 text-xs" :class="c.ok ? 'text-success' : 'text-muted'">

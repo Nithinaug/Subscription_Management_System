@@ -53,7 +53,7 @@ async function openCart() {
 </script>
 
 <template>
-  <div class="mt-2 rounded-lg border border-default bg-default p-3 text-sm">
+  <div class="mt-2 rounded-outer border border-default bg-default p-3 text-sm">
     <div class="mb-3 flex items-center justify-between gap-2">
       <p class="font-semibold">Suggested selection</p>
       <USelect v-model="planId" :items="proposal.plans.map((p) => ({ label: `${p.name} · every ${periodLabel[p.billingPeriod] ?? p.billingPeriod}`, value: p.id }))" size="sm" class="w-48" aria-label="Billing plan" />
@@ -63,7 +63,7 @@ async function openCart() {
       <div v-if="group.rows.length" class="mb-3">
         <p class="mb-1 text-xs font-medium uppercase tracking-wide text-muted">{{ group.title }}</p>
         <ul class="space-y-2">
-          <li v-for="row in group.rows" :key="row.productId" class="rounded-md border border-default p-2" :class="row.selected ? 'bg-primary/5' : ''">
+          <li v-for="row in group.rows" :key="row.productId" class="rounded-outer border border-default p-2" :class="row.selected ? 'bg-primary/5' : ''">
             <div class="flex items-start justify-between gap-2">
               <UCheckbox v-model="row.selected" :label="row.name" :description="row.reason" />
               <span v-if="row.selected" class="shrink-0 tabular-nums font-medium">

@@ -5,10 +5,10 @@ const api = useApi()
 const toast = useToast()
 const pageSize = 15
 
-const search = ref('')
-const appliedSearch = ref('')
-const status = ref('ALL')
-const page = ref(1)
+const search = useUrlState('q', '')
+const appliedSearch = ref(search.value.trim())
+const status = useUrlState('status', 'ALL')
+const page = useUrlState('page', 1)
 
 let timer: ReturnType<typeof setTimeout>
 watch(search, (value) => {
@@ -46,8 +46,8 @@ const columns = [
   { id: 'subscription', header: 'Subscription', accessorFn: (row: InvoiceRow) => row.subscription.number },
   { id: 'period', header: 'Period', accessorFn: (row: InvoiceRow) => `${formatDate(row.periodStart)} to ${formatDate(row.periodEnd)}` },
   { id: 'dueDate', header: 'Due', accessorFn: (row: InvoiceRow) => formatDate(row.dueDate) },
-  { id: 'total', header: 'Total', accessorFn: (row: InvoiceRow) => formatMoney(row.total) },
-  { id: 'amountDue', header: 'Amount due', accessorFn: (row: InvoiceRow) => formatMoney(row.amountDue) },
+  { id: 'total', header: 'Total', accessorFn: (row: InvoiceRow) => formatMoney(row.total), meta: { class: { th: 'text-right', td: 'text-right tabular-nums' } } },
+  { id: 'amountDue', header: 'Amount due', accessorFn: (row: InvoiceRow) => formatMoney(row.amountDue), meta: { class: { th: 'text-right', td: 'text-right tabular-nums' } } },
   { id: 'status', header: 'Status' },
 ]
 
@@ -96,6 +96,9 @@ async function runBilling() {
       </div>
 
       <UTable :data="data?.data ?? []" :columns="columns" :loading="loadState === 'pending'" empty="No invoices found" @select="open">
+        <template #amountDue-cell="{ row }">
+          <span :class="isOverdue(row.original) ? 'font-medium text-error' : ''">{{ formatMoney(row.original.amountDue) }}</span>
+        </template>
         <template #status-cell="{ row }">
           <StatusBadge :status="row.original.status" :overdue="isOverdue(row.original)" />
         </template>

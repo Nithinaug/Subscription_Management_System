@@ -7,8 +7,8 @@ const links = [
 </script>
 
 <template>
-  <div class="min-h-dvh bg-default">
-    <header class="sticky top-0 z-40 border-b border-default/60 bg-default/80 backdrop-blur">
+  <div class="min-h-dvh bg-canvas">
+    <header class="sticky top-0 z-40 border-b border-border-subtle bg-surface">
       <div class="mx-auto flex h-16 max-w-6xl items-center justify-between gap-4 px-4 sm:px-6">
         <NuxtLink to="/" aria-label="Brightloop home"><BrandLogo wordmark /></NuxtLink>
 
@@ -17,7 +17,7 @@ const links = [
             v-for="link in links"
             :key="link.href"
             :href="link.href"
-            class="rounded-lg px-3 py-2 text-sm font-medium text-muted transition-colors hover:bg-elevated hover:text-highlighted"
+            class="relative isolate rounded-outer px-3 py-2 text-sm font-medium text-muted before:absolute before:inset-0 before:-z-10 before:rounded-outer before:bg-elevated before:opacity-0 before:transition-opacity hover:text-highlighted hover:before:opacity-100"
           >
             {{ link.label }}
           </a>

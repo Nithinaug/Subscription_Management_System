@@ -46,7 +46,7 @@ async function save(payload: SubscriptionPayload) {
 </script>
 
 <template>
-  <AppPage :title="sub ? `Edit ${sub.number}` : 'Edit subscription'">
+  <AppPage :title="sub ? `Edit ${sub.number}` : 'Edit subscription'" :back="{ label: 'Subscriptions', to: '/staff/subscriptions' }">
     <UAlert v-if="error" color="error" variant="subtle" title="Subscription not found" />
     <UAlert
       v-else-if="sub && !editable"

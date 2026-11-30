@@ -101,7 +101,7 @@ async function confirmDelete() {
       <template #actions-cell="{ row }">
         <div class="flex justify-end gap-1">
           <UButton icon="i-lucide-pencil" color="neutral" variant="ghost" aria-label="Edit template" @click="openForm(row.original)" />
-          <UButton icon="i-lucide-trash-2" color="error" variant="ghost" aria-label="Delete template" @click="askDelete(row.original)" />
+          <UButton icon="i-lucide-trash-2" color="neutral" variant="ghost" class="hover:text-error" aria-label="Delete template" @click="askDelete(row.original)" />
         </div>
       </template>
 

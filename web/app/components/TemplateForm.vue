@@ -201,7 +201,7 @@ async function save() {
     <template #footer>
       <div class="flex w-full justify-end gap-2">
         <UButton color="neutral" variant="ghost" @click="open = false">Cancel</UButton>
-        <UButton type="submit" form="template-form" :loading="saving">Save</UButton>
+        <DynamicButton type="submit" form="template-form" :loading="saving" label="Save" />
       </div>
     </template>
   </USlideover>
