@@ -64,27 +64,27 @@
   --duration-preset: 450ms;
 }
 
-/* swiss geometry and type with the Amalfi Arch palette: pale sky ground, navy ink, blue support, orange hero, yellow spark.
-   accent is the orange (alerts, overdue, call to action), accent-alt is the navy-blue (links, active states),
+/* swiss geometry and type on a neutral grey page with white cards, as in the first version of the site.
+   accent is the orange (alerts, overdue, call to action), accent-alt is the main blue (links, active states, primary buttons),
    accent-ok is a status green the palette lacks, accent-warn is the gold, accent-spark is the yellow highlight */
 :root,
 [data-theme="swiss"] {
   --duration-theme: 200ms;
   --ease-theme: cubic-bezier(0.22, 1, 0.36, 1);
   color-scheme: light;
-  --bg-canvas: oklch(0.94 0.025 235);
-  --bg-surface: oklch(0.985 0.008 235);
-  --bg-subtle: oklch(0.90 0.035 235);
-  --border-subtle: oklch(0.28 0.05 250 / 0.14);
-  --border-strong: oklch(0.28 0.05 250 / 0.30);
-  --ink-primary: oklch(0.28 0.05 250);
-  --ink-muted: oklch(0.46 0.045 248);
+  --bg-canvas: oklch(0.972 0.004 250);
+  --bg-surface: oklch(1 0 0);
+  --bg-subtle: oklch(0.945 0.006 250);
+  --border-subtle: oklch(0.25 0.02 260 / 0.12);
+  --border-strong: oklch(0.25 0.02 260 / 0.28);
+  --ink-primary: oklch(0.21 0.02 260);
+  --ink-muted: oklch(0.50 0.02 260);
   --accent: oklch(0.52 0.15 45);
-  --accent-alt: oklch(0.40 0.09 250);
+  --accent-alt: oklch(0.55 0.22 262);
   --accent-ok: oklch(0.50 0.11 155);
   --accent-warn: oklch(0.53 0.10 88);
   --accent-spark: oklch(0.87 0.17 95);
-  --accent-ink: oklch(0.985 0.008 235);
+  --accent-ink: oklch(1 0 0);
   --font-display: 'Space Grotesk Variable', 'Space Grotesk', 'Archivo', sans-serif;
   --font-ui: 'Plus Jakarta Sans Variable', 'Plus Jakarta Sans', sans-serif;
   --font-mono: 'Geist Mono Variable', 'Geist Mono', monospace;
@@ -98,19 +98,19 @@
 :root.dark:not([data-theme]),
 .dark[data-theme="swiss"] {
   color-scheme: dark;
-  --bg-canvas: oklch(0.19 0.02 250);
-  --bg-surface: oklch(0.235 0.025 250);
-  --bg-subtle: oklch(0.29 0.03 250);
-  --border-subtle: oklch(0.94 0.012 235 / 0.12);
-  --border-strong: oklch(0.94 0.012 235 / 0.26);
-  --ink-primary: oklch(0.94 0.012 235);
-  --ink-muted: oklch(0.74 0.025 240);
+  --bg-canvas: oklch(0.15 0.01 260);
+  --bg-surface: oklch(0.20 0.012 260);
+  --bg-subtle: oklch(0.25 0.015 260);
+  --border-subtle: oklch(0.96 0.005 260 / 0.10);
+  --border-strong: oklch(0.96 0.005 260 / 0.22);
+  --ink-primary: oklch(0.95 0.005 260);
+  --ink-muted: oklch(0.72 0.015 260);
   --accent: oklch(0.74 0.14 55);
-  --accent-alt: oklch(0.80 0.08 240);
+  --accent-alt: oklch(0.72 0.14 258);
   --accent-ok: oklch(0.76 0.12 155);
   --accent-warn: oklch(0.84 0.13 92);
   --accent-spark: oklch(0.87 0.16 95);
-  --accent-ink: oklch(0.19 0.02 250);
+  --accent-ink: oklch(0.15 0.01 260);
 }
 
 [data-theme="spatial-dark"] {

@@ -35,7 +35,7 @@
   --shadow-surface: var(--surface-shadow);
 }
 
-/* primary is the navy-blue (accent-alt). the orange (accent) is kept for overdue, errors and the landing call to action */
+/* primary is the blue (accent-alt). the orange (accent) is kept for overdue, errors and the landing call to action */
 :root {
   --color-brand-50: color-mix(in oklab, var(--accent-alt) 6%, white);
   --color-brand-100: color-mix(in oklab, var(--accent-alt) 12%, white);
